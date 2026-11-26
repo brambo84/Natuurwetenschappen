@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proefexamen Natuurwetenschappen</title>
+<style>
+:root{--bg:#f3f6ef;--card:#fff;--ink:#1f2328;--muted:#5d646e;--line:#dfe5d8;--acc:#3f7d2e;--acc-ink:#fff;--soft:#e9f2e3;
+--ok:#1d7a46;--okbg:#e7f4ec;--bad:#b42318;--badbg:#fdecea;--nvt:#6b6f76;--nvtbg:#eef0f2;--f1:#c0760f;--f2:#2563a8;--f3:#7a3fa0}
+@media (prefers-color-scheme:dark){:root{--bg:#151816;--card:#202522;--ink:#ecebe7;--muted:#a3a9a5;--line:#343b36;--acc:#7cc05f;--acc-ink:#10180c;--soft:#22311d;
+--ok:#4cc38a;--okbg:#16342a;--bad:#f2786c;--badbg:#3b1d1b;--nvt:#a3a7ae;--nvtbg:#2a2d31;--f1:#e8a03c;--f2:#6ea8ef;--f3:#c58fe4}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px}
+header h1{font-size:1.15rem;margin:0}
+header span{color:var(--muted);font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+h2{margin:0 0 8px;font-size:1.4rem}
+p{margin:.4em 0 .8em}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+ul.topics{margin:.3em 0 1em;padding-left:1.2em}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px}
+button.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:600}
+button:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:18px;flex-wrap:wrap}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .2s}
+.tag{display:inline-block;font-size:.78rem;font-weight:600;color:var(--acc);background:var(--soft);padding:2px 9px;border-radius:99px;margin-bottom:8px}
+.qtext{font-size:1.05rem}
+.qtext .box{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:.95rem}
+.choices{display:grid;gap:8px;margin-top:12px}
+.choice{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;padding:12px}
+.choice .k{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.8rem;font-weight:700}
+.choice.sel{border-color:var(--acc);background:var(--soft)}
+.choice.sel .k{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.nvtbtn{margin-top:12px;width:100%;text-align:left;border-style:dashed;color:var(--muted);font-size:.92rem;padding:10px 12px}
+.nvtbtn.sel{border-style:solid;border-color:var(--nvt);background:var(--nvtbg);color:var(--ink)}
+svg.fig{display:block;width:100%;max-width:440px;height:auto;margin:12px auto 4px}
+svg.fig text{font:600 12px system-ui,sans-serif}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.dots button{width:34px;height:34px;padding:0;font-size:.8rem;border-radius:8px}
+.dots button.dans{background:var(--soft);border-color:var(--acc)}
+.dots button.nv{background:var(--nvtbg);border-color:var(--nvt)}
+.dots button.cur{outline:2px solid var(--acc);outline-offset:1px}
+.score{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.ring{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;font-size:1.7rem;font-weight:700}
+.tbl{width:100%;border-collapse:collapse;margin-top:14px}
+.tbl td{padding:6px 0;border-bottom:1px solid var(--line)}
+.tbl td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.rev{border-left:4px solid var(--line);margin-top:14px}
+.rev.ok{border-left-color:var(--ok)}
+.rev.bad{border-left-color:var(--bad)}
+.rev.nv{border-left-color:var(--nvt)}
+.verd{font-weight:700}
+.ok .verd{color:var(--ok)}
+.bad .verd{color:var(--bad)}
+.nv .verd{color:var(--nvt)}
+.ans{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:.95rem;background:var(--bg)}
+.rev.ok .ans.mine{background:var(--okbg)}
+.rev.bad .ans.mine{background:var(--badbg)}
+.rev.nv .ans.mine{background:var(--nvtbg)}
+.ans.right{background:var(--okbg)}
+.uitleg{margin-top:10px;font-size:.93rem;color:var(--muted)}
+.hist{font-size:.9rem;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>Proefexamen Natuurwetenschappen</h1><span>1ste jaar</span></header>
+  <main id="app"></main>
+</div>
+<script>
+'use strict';
+/* ===== Instellingen ===== */
+const NTFY_TOPIC = 'nw1plus-ivp3ctorgf';   // uitslagen gaan naar https://ntfy.sh/<topic>
+const KEY = 'nw1_';                         // voorvoegsel voor de opslag in de browser
+const TOPICS = {
+  A:'Kenmerken van een biotoop', B:'Aanpassingen van planten en dieren', C:'Determineren en meten',
+  D:'Voedselrelaties', E:'Biodiversiteit', F:'Zuivere stoffen en mengsels',
+  G:'Deeltjes: afstand en beweging', H:'Verwarmen en afkoelen', I:'Faseovergangen'
+};
+const QUOTA = {A:2, B:3, C:2, D:4, E:3, F:3, G:3, H:2, I:3};   // 25 vragen
+const NVT = 'nvt';
+
+/* ===== Hulpfuncties ===== */
+const rnd = (a,b) => a + Math.floor(Math.random()*(b-a+1));
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const pickN = (a,n) => shuffle(a).slice(0,n);
+const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain = s => String(s).replace(/<br\s*\/?>|<\/?div[^>]*>/g,' ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+
+/* meerkeuze: juist antwoord + foute antwoorden (uniek, zonder het juiste) */
+function mc(text, correct, wrong, uitleg, svg, n=3, keepOrder=false){
+  const w=[...new Set(wrong)].filter(x=>x!==correct);
+  const ch = keepOrder ? [correct,...w.slice(0,n)] : shuffle([correct,...pickN(w,n)]);
+  return {text, choices:ch, correct:ch.indexOf(correct), uitleg, svg};
+}
+/* vaste keuzes in vaste volgorde (bv. waar/onwaar, veiligheid/voedsel/voortplanting) */
+function fixed(text, choices, correctIdx, uitleg, svg){ return {text, choices, correct:correctIdx, uitleg, svg}; }
+const tf = (text, truth, uitleg, svg) => fixed('<b>Waar of onwaar?</b> '+text, ['Waar','Onwaar'], truth?0:1, uitleg, svg);
+
+/* ===== Figuren ===== */
+const svgW = (w,h,inner) => `<svg class="fig" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+const COLS = ['var(--f1)','var(--f2)','var(--f3)'];
+function shape(kind,x,y,col){
+  const r=5.5;
+  if(kind==='tri') return `<polygon points="${x},${y-r} ${x+r},${y+r*.8} ${x-r},${y+r*.8}" fill="${col}"/>`;
+  if(kind==='sq')  return `<rect x="${x-r*.85}" y="${y-r*.85}" width="${r*1.7}" height="${r*1.7}" fill="${col}"/>`;
+  return `<circle cx="${x}" cy="${y}" r="${r*.9}" fill="${col}"/>`;
+}
+function boogjes(x,y,n){ let s=''; for(let i=0;i<n;i++) s+=`<path d="M${x+8+i*3} ${y-4} q2.5 4 0 8" fill="none" stroke="var(--muted)" stroke-width="1"/>`; return s; }
+/* deeltjesmodel: state 'vast' | 'vloeibaar' | 'gas'; kinds = aantal soorten deeltjes */
+function modelInner(state, kinds, ox=0, fixedKinds=null){
+  const kindsArr = fixedKinds || shuffle(['tri','sq','circ']).slice(0,kinds);
+  const pts=[]; let frame='';
+  if(state==='vast'){
+    frame=`<line x1="${ox+20}" y1="112" x2="${ox+180}" y2="112" stroke="var(--ink)" stroke-width="2"/>`;
+    [[8,103],[7,90],[6,77]].forEach(([n,y],r)=>{ for(let c=0;c<n;c++) pts.push([ox+44+r*6.5+c*13.5,y]); });
+  } else if(state==='vloeibaar'){
+    frame=`<path d="M${ox+25} 20 V115 H${ox+175} V20" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+    for(let r=0;r<3;r++) for(let c=0;c<8;c++) pts.push([ox+40+c*17+(Math.random()*6-3)+(r%2)*6, 104-r*15+(Math.random()*5-2.5)]);
+  } else {
+    frame=`<rect x="${ox+25}" y="14" width="150" height="101" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+    let tries=0; while(pts.length<10 && tries<800){ tries++;
+      const p=[ox+40+Math.random()*120, 28+Math.random()*74];
+      if(pts.every(q=>Math.hypot(q[0]-p[0],q[1]-p[1])>26)) pts.push(p); }
+  }
+  const nb = state==='vast'?1:state==='vloeibaar'?2:3;
+  let s=frame;
+  pts.forEach((p,i)=>{ const k=kinds===1?0:(i*7+Math.floor(Math.random()*2))%kinds;
+    s+=shape(kindsArr[k],p[0],p[1],COLS[k])+(i%2===0||state==='gas'?boogjes(p[0],p[1],nb):''); });
+  return s;
+}
+const modelFig = (state,kinds) => svgW(200,125,modelInner(state,kinds));
+function overgangFig(a,b){
+  const k=[pick(['tri','sq','circ'])];   // links en rechts dezelfde stof
+  return svgW(430,125, modelInner(a,1,0,k)+`<path d="M205 65 h22" stroke="var(--ink)" stroke-width="2"/><polygon points="232,65 224,60 224,70" fill="var(--ink)"/>`+modelInner(b,1,230,k));
+}
+function chainFig(names){
+  const w=names.map(n=>Math.max(70,n.length*7+16)), gap=28, h=36;
+  let x=4, s='';
+  names.forEach((n,i)=>{
+    s+=`<rect x="${x}" y="10" width="${w[i]}" height="${h}" rx="8" fill="var(--soft)" stroke="var(--acc)"/>`+
+       `<text x="${x+w[i]/2}" y="${10+h/2+4}" text-anchor="middle" fill="var(--ink)">${n}</text>`;
+    if(i<names.length-1){ const ax=x+w[i]+3; s+=`<path d="M${ax} 28 h${gap-10}" stroke="var(--ink)" stroke-width="2"/><polygon points="${ax+gap-6},28 ${ax+gap-13},23 ${ax+gap-13},33" fill="var(--ink)"/>`; }
+    x+=w[i]+gap;
+  });
+  return svgW(x-gap+8, 56, s);
+}
+function pyramidFig(layers){ /* layers: van onder naar boven */
+  const n=layers.length, H=170, top=10, W=260, cx=140; let s='';
+  const half=y=>((y-top)/H)*(W/2);
+  for(let i=0;i<n;i++){
+    const y1=top+H-(i)*(H/n), y2=top+H-(i+1)*(H/n), ym=(y1+y2)/2;
+    s+=`<polygon points="${cx-half(y1)},${y1} ${cx+half(y1)},${y1} ${cx+half(y2)},${y2} ${cx-half(y2)},${y2}" fill="${i===0?'var(--soft)':'var(--card)'}" stroke="var(--acc)"/>`+
+       `<line x1="${cx}" y1="${ym}" x2="${cx+half(ym)+14}" y2="${ym}" stroke="var(--muted)" stroke-dasharray="2 3"/>`+
+       `<circle cx="${cx}" cy="${ym}" r="2.5" fill="var(--muted)"/>`+
+       `<text x="${cx+half(ym)+18}" y="${ym+4}" fill="var(--ink)" style="font-size:13px">${layers[i]}</text>`;
+  }
+  return svgW(420,H+top+10,s);
+}
+function leafFig(){
+  const s=`<path d="M160 40 C215 70 225 150 160 205 C95 150 105 70 160 40 Z" fill="var(--soft)" stroke="var(--acc)" stroke-width="2.5"/>
+  <line x1="160" y1="205" x2="160" y2="52" stroke="var(--acc)" stroke-width="2"/>
+  ${[80,110,140,170].map(y=>{ const dx=.7*(28+(y-80)*.12), dy=.7*22; return `<line x1="160" y1="${y}" x2="${160-dx}" y2="${y-dy}" stroke="var(--acc)" stroke-width="1.2"/><line x1="160" y1="${y}" x2="${160+dx}" y2="${y-dy}" stroke="var(--acc)" stroke-width="1.2"/>`; }).join('')}
+  <line x1="160" y1="205" x2="160" y2="245" stroke="var(--acc)" stroke-width="3"/>
+  ${[['A',135,108,62,100],['B',160,228,90,232],['C',160,190,80,196],['D',172,132,262,150],['E',202,95,262,80]].map(([l,px,py,lx,ly])=>
+    `<line x1="${px}" y1="${py}" x2="${lx+(lx<160?14:-6)}" y2="${ly-4}" stroke="var(--ink)" stroke-width="1"/><circle cx="${px}" cy="${py}" r="2.5" fill="var(--ink)"/><text x="${lx}" y="${ly}" fill="var(--ink)" style="font-size:15px">${l}</text>`).join('')}`;
+  return svgW(320,255,s);
+}
+
+/* ===== Gegevens ===== */
+const BIO=['planten','dieren','schimmels','bacteriën','mensen','een eik','een vos','gras'];
+const ABIO=['de temperatuur','het licht','de neerslag','de vochtigheid van de lucht','de wind','de samenstelling van de bodem'];
+const PLANT_AANP=[
+ ['De brandnetel heeft brandharen op stengel en bladeren.','Ze beschermen de plant tegen dieren die haar willen opeten.'],
+ ['De braamstruik heeft stekels op haar stengel.','Ze beschermen de plant tegen dieren die haar willen opeten.'],
+ ['De klimop heeft hechtwortels.','Hij kan langs een boom of muur naar boven klimmen, naar het licht.'],
+ ['De haagwinde heeft een draaiende stengel.','Ze kan naar boven klimmen, naar het licht.'],
+ ['De waterlelie heeft grote, platte bladeren die op het water liggen.','Ze vangen veel licht op.'],
+ ['De waterlelie heeft luchtholtes in haar bladeren en een heel lange bladsteel.','Ze kan in diep water groeien en haar bladeren blijven drijven.'],
+ ['De maretak heeft zuigwortels die in de tak van een boom zitten.','Ze haalt water en mineralen uit de boom.'],
+ ['De den heeft naaldvormige bladeren.','Ze verdampt minder water.'],
+ ['De cactus heeft een dikke, sappige stengel.','Ze slaat water op en kan zo op droge grond overleven.'],
+ ['Loofbomen verliezen hun bladeren in de herfst.','Zo drogen ze in de winter niet uit.'],
+ ['De zonnedauw heeft kleverige haartjes op haar bladeren.','Ze vangt insecten, want de natte grond bevat te weinig voedingsstoffen.']
+];
+const DIER_AANP=[
+ ['Een haas heeft ogen opzij van zijn kop, waardoor hij bijna rondom kan kijken.',0],
+ ['Een pauw maakt luide waarschuwingsgeluiden bij gevaar.',0],
+ ['Een kikker heeft sterke springpoten om snel weg te springen.',0],
+ ['Een lieveheersbeestje heeft felle kleuren die vijanden afschrikken.',0],
+ ['Een kameleon heeft een lange, kleverige tong.',1],
+ ['Een olifant heeft een beweeglijke slurf.',1],
+ ['Een lieveheersbeestje heeft scherpe kaken om bladluizen te eten.',1],
+ ['Een haas heeft snijtanden die blijven doorgroeien.',1],
+ ['Een pauwmannetje heeft een grote, opvallende staart.',2],
+ ['Een kikker kwaakt luid om vrouwtjes te lokken.',2],
+ ['Hazenmannetjes vechten met elkaar om een vrouwtje (paringsritueel).',2],
+ ['Een kameleon verandert van kleur om een vrouwtje aan te trekken.',2]
+];
+const METEN=[
+ ['een thermometer','de temperatuur','graden Celsius (°C)'],
+ ['een anemometer','de windsnelheid','meter per seconde (m/s) of kilometer per uur (km/h)'],
+ ['een lichtmeter','de verlichtingssterkte','lux (lx)'],
+ ['een geluidsmeter (decibelmeter)','de geluidssterkte','decibel (dB)']
+];
+const KETENS=[
+ ['eik','rups','merel','sperwer'],['vlier','rups','muis','uil'],['paardenbloem','slak','koolmees','uil'],
+ ['gras','konijn','vos'],['graan','woelmuis','vos'],['blad','bladluis','lieveheersbeestje','roodborstje'],
+ ['plantaardig plankton','dierlijk plankton','mossel','meeuw']
+];
+const SYN=[['planteneters','herbivoren'],['vleeseters','carnivoren'],['alleseters','omnivoren'],['afvaleters','detritivoren'],['ontbinders','reducenten'],['producenten','autotrofe organismen'],['consumenten','heterotrofe organismen']];
+const ZUIVER=['gedestilleerd water','suiker','aluminium','goud','koper','koolstofdioxide'];
+const MENGSEL=['leidingwater','zout water','suikerwater','mineraalwater','melk','lucht','spuitwater','chocoladepudding','brons','thee'];
+const TOESTAND={smelten:['vaste','vloeibare'],stollen:['vloeibare','vaste'],verdampen:['vloeibare','gasvormige'],condenseren:['gasvormige','vloeibare'],sublimeren:['vaste','gasvormige'],desublimeren:['gasvormige','vaste']};
+const STATE={vaste:'vast',vloeibare:'vloeibaar',gasvormige:'gas'};
+const LEVEL={vaste:0,vloeibare:1,gasvormige:2};
+const FASE_VB=[
+ ['IJs smelt in de zon.','smelten'],['Je smelt kaarsvet om kaarsen te gieten.','smelten'],
+ ['Je maakt ijsblokjes in de diepvriezer.','stollen'],['Gesmolten chocolade wordt hard op een taart.','stollen'],['Frituurvet wordt hard als het afkoelt.','stollen'],
+ ['Er komen waterdruppels op de spiegel als je een warm bad neemt.','condenseren'],['Aan de binnenkant van een koud autoraam ontstaan waterdruppels.','condenseren'],
+ ['Water kookt in een pot spaghetti.','verdampen'],['Je opent een flesje parfum en ruikt de geur.','verdampen'],['Een natte handdoek droogt aan de wasdraad.','verdampen'],
+ ['Een luchtverfrisser (vast blokje) in de auto wordt kleiner en je ruikt de geur.','sublimeren'],['Droogijs verandert meteen in een gas, zonder eerst vloeibaar te worden.','sublimeren'],
+ ['Op een koude, droge winterochtend zit er rijp (ijs) op de bladeren.','desublimeren']
+];
+
+/* ===== Vragenbank ===== */
+const BANK = {
+A:[
+ ()=>mc('Wat is een <b>biotoop</b>?','De natuurlijke leefomgeving van organismen',['Een levend wezen','Alle dieren die in één bos leven','Een toestel om de temperatuur te meten','Een voedselketen met vier schakels'],
+   'Een biotoop is een leefomgeving. Een biotoop kan heel groot zijn (de aarde) of heel klein (een waterdruppel).'),
+ ()=>{ const b=Math.random()<.5;
+   return mc(`Welke van deze is een <b>${b?'biotische':'abiotische'}</b> factor?`, cap(pick(b?BIO:ABIO)), (b?ABIO:BIO).map(cap),
+     'Biotische factoren zijn de <b>levende</b> omgevingsfactoren: planten, dieren, mensen, schimmels … Abiotische factoren zijn de <b>niet-levende</b> omgevingsfactoren: temperatuur, licht, neerslag, vochtigheid …'); },
+ ()=>{ const b=Math.random()<.5, f=pick(b?BIO:ABIO);
+   return fixed(`Is <b>${f}</b> in een biotoop een biotische of een abiotische factor?`, ['Biotische factor','Abiotische factor'], b?0:1,
+     b?`${cap(f)} is levend, dus een biotische factor.`:`${cap(f)} is niet levend, dus een abiotische factor.`); },
+ ()=>{ const b=Math.random()<.5;
+   return mc(`Wat zijn <b>${b?'biotische':'abiotische'}</b> factoren?`,
+     b?'Alle levende omgevingsfactoren, zoals planten, dieren en schimmels':'Alle niet-levende omgevingsfactoren, zoals temperatuur en vochtigheid',
+     [b?'Alle niet-levende omgevingsfactoren, zoals temperatuur en vochtigheid':'Alle levende omgevingsfactoren, zoals planten, dieren en schimmels','Organismen die zelf hun voedsel maken','Stoffen die planten uit de bodem opnemen'],
+     'Bio = leven. Biotisch = levend, abiotisch = niet-levend.'); },
+ ()=>{ const s=pick([
+   ['In een grot is er bijna geen daglicht. Wat is daarvan het gevolg voor het biotoop?','Er groeien bijna geen planten.',['Er groeien meer planten dan buiten.','De dieren hebben er meer voedsel.','Er is geen enkel gevolg.'],'Licht is een abiotische factor. Planten hebben licht nodig om te groeien.'],
+   ['Lieveheersbeestjes eten heel veel bladluizen. Welke invloed heeft dat op het biotoop?','Planten groeien beter, want er zijn minder bladluizen die hen beschadigen.',['Er komen meer bladluizen bij.','Planten groeien slechter.','Er is geen enkele invloed.'],'Het lieveheersbeestje is een biotische factor: het beïnvloedt het aantal bladluizen en zo ook de planten.'],
+   ['In een tropisch regenwoud regent het bijna elke dag. Welke invloed heeft dat op het biotoop?','Planten groeien er goed en dieren vinden er genoeg water.',['Er kunnen geen planten groeien.','Er kunnen geen dieren leven.','De bodem wordt er heel droog.'],'Neerslag is een abiotische factor. Veel regen zorgt voor veel water voor planten en dieren.'],
+   ['In een bos staan veel hoge bomen. Welke invloed hebben ze op het biotoop?','Ze zorgen voor schaduw en geven dieren beschutting.',['Ze zorgen ervoor dat het nooit regent.','Ze maken de bodem droog en heet.','Ze hebben geen invloed, want bomen leven niet.'],'Bomen zijn biotische factoren. Ze zorgen voor schaduw, vocht en beschutting voor dieren.']]);
+   return mc(s[0],s[1],s[2],s[3]); },
+ ()=>tf('Zowel biotische als abiotische factoren hebben invloed op een biotoop.', true, 'Waar. Levende én niet-levende factoren bepalen samen welke organismen in een biotoop kunnen overleven.'),
+],
+B:[
+ ()=>{ const p=pick(PLANT_AANP);
+   return mc(`${p[0]}<br>Welk voordeel heeft deze aanpassing voor de plant?`, p[1], PLANT_AANP.map(x=>x[1]),
+     `${p[0]} ${p[1]} Goed aangepaste planten hebben een grotere overlevingskans.`); },
+ ()=>{ const d=pick(DIER_AANP);
+   return fixed(`${d[0]}<br>Waarvoor dient deze aanpassing vooral?`, ['Veiligheid','Voedsel','Voortplanting'], d[1],
+     ['Deze aanpassing helpt het dier om veilig te blijven voor vijanden.','Deze aanpassing helpt het dier om voedsel te bekomen.','Deze aanpassing helpt het dier om een partner te vinden en zich voort te planten.'][d[1]]); },
+ ()=>{ const d=pick(DIER_AANP);
+   return fixed(`${d[0]}<br>Waarvoor dient deze aanpassing vooral?`, ['Veiligheid','Voedsel','Voortplanting'], d[1],
+     ['Deze aanpassing helpt het dier om veilig te blijven voor vijanden.','Deze aanpassing helpt het dier om voedsel te bekomen.','Deze aanpassing helpt het dier om een partner te vinden en zich voort te planten.'][d[1]]); },
+ ()=>mc('Wat is het gevolg als een organisme goed aangepast is aan zijn biotoop?','Het heeft een grotere overlevingskans en meer kans om zich voort te planten.',
+   ['Het kan nooit opgegeten worden.','Het heeft geen voedsel meer nodig.','Het moet elk jaar naar een ander biotoop verhuizen.'],
+   'Goed aangepast → grotere overlevingskans → meer kans op voortplanting → de soort blijft bestaan.'),
+ ()=>mc('Een plant komt terecht in een biotoop waaraan ze <b>niet</b> aangepast is. Wat gebeurt er meestal?','Ze heeft weinig kans om te overleven.',
+   ['Ze groeit sneller dan andere planten.','Ze past zich meteen aan.','Er verandert niets.'],
+   'Een plant die niet aangepast is aan het biotoop, heeft een kleine overlevingskans.'),
+ ()=>tf('Alleen planten zijn aangepast aan hun biotoop, dieren niet.', false, 'Onwaar. Ook dieren zijn aangepast, voor hun veiligheid, om voedsel te bekomen en om zich voort te planten.'),
+ ()=>{ const p=pick(PLANT_AANP.filter(x=>/beschermen|licht/.test(x[1])));
+   const doel = /beschermen/.test(p[1]) ? 'Verdediging tegen dieren' : 'Veel licht opvangen';
+   return mc(`${p[0]}<br>Waarvoor is deze plant aangepast?`, doel, ['Verdediging tegen dieren','Veel licht opvangen','In water overleven','Water en mineralen opzuigen uit een andere plant'],
+     `${p[0]} ${p[1]}`); },
+],
+C:[
+ ()=>mc('Wat betekent <b>determineren</b>?','De naam van een organisme opzoeken aan de hand van zijn kenmerken',
+   ['Een organisme opkweken in een labo','De temperatuur van een biotoop meten','Organismen tellen in een biotoop'],
+   'Determineren = een organisme een naam geven met behulp van zijn kenmerken. Daarvoor gebruik je determineertabellen, zoekkaarten of apps.'),
+ ()=>mc('Welk hulpmiddel gebruik je <b>niet</b> om een organisme te determineren?','Een thermometer',['Een determineertabel','Een zoekkaart','Een app zoals ObsIdentify of PlantNet'],
+   'Een thermometer meet de temperatuur, een abiotische factor. Om te determineren gebruik je determineertabellen, zoekkaarten of apps.'),
+ ()=>mc('Je hebt met een app de naam van een plant gevonden. Wat doe je best daarna?','De naam controleren met foto’s en informatie over die plant',
+   ['Niets, een app heeft altijd gelijk','Een andere app proberen tot je een naam krijgt die je mooi vindt','De plant uittrekken en meenemen'],
+   'Een app kan zich vergissen. Daarom controleer je de naam: kloppen de kenmerken met de foto’s en de informatie?'),
+ ()=>{ const parts={A:'bladschijf',B:'bladsteel',C:'hoofdnerf',D:'zijnerf',E:'bladrand'}, L=pick(Object.keys(parts));
+   return mc(`Welk deel van het blad wijst letter <b>${L}</b> aan?`, parts[L], Object.values(parts),
+     'A = bladschijf, B = bladsteel, C = hoofdnerf, D = zijnerf, E = bladrand.', leafFig()); },
+ ()=>{ const k=pick([['een hoef (twee langwerpige helften)','ree'],['een vogelpoot met zwemvliezen','eend'],['een vogelpoot waarbij de achterteen korter is dan de voortenen','reiger'],['vier kussentjes mét afdruk van de nagels','vos of hond'],['vier kussentjes zonder afdruk van de nagels','kat']]);
+   return mc(`Gebruik deze zoekkaart voor pootafdrukken:<div class="box">• hoef → ree<br>• vogelpoot met zwemvliezen → eend<br>• vogelpoot, achterteen korter dan de voortenen → reiger<br>• vier kussentjes, met afdruk van de nagels → vos of hond<br>• vier kussentjes, zonder afdruk van de nagels → kat</div>Je vindt in de modder een afdruk met <b>${k[0]}</b>. Van welk dier is die afdruk?`,
+     k[1], ['ree','eend','reiger','vos of hond','kat'], `Volg de zoekkaart: ${k[0]} → ${k[1]}.`); },
+ ()=>{ const m=pick(METEN), v=rnd(0,2);
+   if(v===0) return mc(`Met welk meetinstrument meet je <b>${m[1]}</b>?`, cap(m[0]), METEN.map(x=>cap(x[0])), `${cap(m[1])} meet je met ${m[0]}, in ${m[2]}.`);
+   if(v===1) return mc(`In welke eenheid druk je <b>${m[1]}</b> uit?`, m[2], METEN.map(x=>x[2]), `${cap(m[1])} meet je met ${m[0]} en druk je uit in ${m[2]}.`);
+   return mc(`Wat meet je met <b>${m[0]}</b>?`, cap(m[1]), METEN.map(x=>cap(x[1])), `Met ${m[0]} meet je ${m[1]} (eenheid: ${m[2]}).`); },
+ ()=>mc('Tijdens een biotoopstudie gebruik je meetinstrumenten. Welke factoren meet je daarmee?','Abiotische factoren, zoals temperatuur en licht',
+   ['Biotische factoren, zoals planten en dieren','De namen van de organismen','De voedselrelaties tussen dieren'],
+   'De organismen (biotische factoren) breng je in kaart met determineertabellen, zoekkaarten of apps. De abiotische factoren meet je met meetinstrumenten.'),
+],
+D:[
+ ()=>{ const k=pick(KETENS.filter(x=>x.length===4)), ok=k.join(' → '); const wr=new Set();
+   while(wr.size<3){ const p=shuffle(k).join(' → '); if(p!==ok) wr.add(p); }
+   return mc('Welke voedselketen is <b>juist</b>? (De pijl betekent: “wordt gegeten door”.)', ok, [...wr],
+     `Een voedselketen begint altijd bij een plant (producent): ${ok}.`); },
+ ()=>{ const k=pick(KETENS), i=rnd(0,k.length-2);
+   return mc(`In een voedselketen staat een pijl van <b>${k[i]}</b> naar <b>${k[i+1]}</b>. Wat betekent die pijl?`, `${cap(k[i])} wordt gegeten door ${k[i+1]}.`,
+     [`${cap(k[i])} eet ${k[i+1]}.`,`${cap(k[i+1])} wordt gegeten door ${k[i]}.`,`${cap(k[i])} en ${k[i+1]} eten hetzelfde voedsel.`],
+     'Je leest de pijl als “… wordt gegeten door …”. Let dus goed op de richting van de pijl.'); },
+ ()=>{ const k=pick(KETENS.filter(x=>x.length===4)), v=rnd(0,2);
+   const q=['de producent','een planteneter (herbivoor)','het organisme aan de top van de keten'][v], idx=[0,1,3][v];
+   return mc(`Bekijk de voedselketen. Welk organisme is <b>${q}</b>?`, k[idx], k,
+     `In ${k.join(' → ')} is ${k[0]} de producent (plant), ${k[1]} eet de plant (planteneter) en ${k[3]} staat aan de top.`, chainFig(k)); },
+ ()=>{ const p=pick(SYN), dir=Math.random()<.5, w=dir?SYN.map(x=>x[1]):SYN.map(x=>x[0]);
+   return mc(`Welk woord betekent hetzelfde als <b>${dir?p[0]:p[1]}</b>?`, dir?p[1]:p[0], w, `${cap(p[0])} = ${p[1]}.`); },
+ ()=>{ const a=Math.random()<.5;
+   return mc(`Wat betekent <b>${a?'autotroof':'heterotroof'}</b>?`,
+     a?'Het organisme maakt zelf zijn voedsel met water, zonlicht en mineralen.':'Het organisme heeft andere organismen nodig als voedsel.',
+     [a?'Het organisme heeft andere organismen nodig als voedsel.':'Het organisme maakt zelf zijn voedsel met water, zonlicht en mineralen.','Het organisme eet alleen organisch afval.','Het organisme zet afval om naar mineralen.'],
+     'Autotroof = producent (planten). Heterotroof = consument (dieren).'); },
+ ()=>{ const r=Math.random()<.5;
+   return mc(`Welk organisme is een <b>${r?'reducent (ontbinder)':'detritivoor (afvaleter)'}</b>?`,
+     r?pick(['een schimmel','een bacterie']):pick(['een regenworm','een pissebed','een vliegenlarve (made)']),
+     r?['een regenworm','een pissebed','een rups','een merel']:['een schimmel','een bacterie','een eik','een vos'],
+     'Afvaleters (detritivoren) eten organisch afval, bv. regenwormen en pissebedden. Ontbinders (reducenten) zetten organisch afval om naar mineralen, bv. schimmels en bacteriën.'); },
+ ()=>mc('In de voedselkringloop zijn de reducenten onmisbaar voor de producenten. Waarom?','Ze zetten organisch afval om naar mineralen die de planten nodig hebben.',
+   ['Ze eten de planteneters op.','Ze leveren zuurstofgas aan de planten.','De planten eten de reducenten op.'],
+   'Reducenten (schimmels, bacteriën) zetten organisch afval om naar mineralen. Planten nemen die mineralen op om te groeien. Zo is de kringloop rond.'),
+ ()=>{ const v=rnd(0,2);
+   const D=[['een voedselweb','Verschillende voedselketens die met elkaar verbonden zijn'],['een voedselpiramide','Een ruimtelijke voorstelling van een voedselketen in lagen'],['een voedselketen','Een aaneenschakeling van organismen waarbij elk organisme voedsel is voor het volgende']];
+   return mc(`Wat is <b>${D[v][0]}</b>?`, D[v][1], [...D.map(x=>x[1]),'Het web dat een spin maakt om voedsel te vangen'], D.map(x=>`${cap(x[0])}: ${x[1].toLowerCase()}.`).join('<br>')); },
+ ()=>{ const k=pick(KETENS.filter(x=>x.length===4));
+   return mc('Bekijk de voedselpiramide. Waarom is de onderste laag het breedst?','Er zijn veel planten nodig om alle organismen in de laag erboven te voeden.',
+     ['De planten zijn de grootste organismen.','Onderaan staan de vleeseters.','Elke laag bevat even veel organismen.'],
+     'De producenten (planten) vormen de basis. Naar boven toe neemt het aantal organismen per laag af.', pyramidFig(k)); },
+ ()=>{ const k=pick(KETENS.filter(x=>x.length===4)), rm=rnd(1,2);
+   const opts=[]; for(let j=0;j<4;j++){ if(j===rm) continue; if(j>rm) opts.push([j,'daalt']); else if(j===rm-1) opts.push([j,'stijgt']); }
+   const [j,eff]=pick(opts);
+   return fixed(`Bekijk de voedselpiramide. Een mens bestrijdt de organismen in de laag <b>${k[rm]}</b>, zodat er bijna geen meer over zijn. Wat gebeurt er dan met het aantal organismen in de laag <b>${k[j]}</b>?`,
+     ['Het aantal stijgt','Het aantal daalt','Het aantal blijft gelijk'], eff==='stijgt'?0:1,
+     eff==='stijgt'?`De laag ${k[j]} wordt bijna niet meer opgegeten door de laag ${k[rm]}, dus het aantal stijgt.`:`De laag ${k[j]} krijgt minder voedsel, dus het aantal daalt. Het ecologisch evenwicht is verstoord.`, pyramidFig(k)); },
+ ()=>mc('Wanneer is er in een biotoop een <b>ecologisch evenwicht</b>?','Als er van elke schakel genoeg organismen zijn om de volgende schakel te voeden',
+   ['Als er even veel planten als dieren zijn','Als er geen vleeseters meer zijn','Als alle organismen even groot zijn'],
+   'Ecologisch evenwicht: van elke schakel of laag in de voedselpiramide zijn er voldoende organismen. Een plotse stijging of daling verstoort het evenwicht.'),
+ ()=>mc('Waarmee begint elke voedselketen?','Met een plant (een producent)',['Met een vleeseter','Met een afvaleter','Met een reducent'],
+   'Planten maken zelf hun voedsel met zonlicht. Daarom begint elke voedselketen bij een plant.'),
+],
+E:[
+ ()=>mc('Wat is <b>biodiversiteit</b>?','De verscheidenheid aan biotopen, soorten en organismen binnen dezelfde soort',
+   ['Het aantal dieren in één biotoop','Alle planten die op één plaats groeien','Het verhuizen van dieren naar een ander biotoop'],
+   'Biodiversiteit = de verscheidenheid aan biotopen, aan soorten én aan organismen binnen dezelfde soort.'),
+ ()=>{ const d=Math.random()<.5;
+   return mc(`In een <b>${d?'donker bos':'licht, zonnig grasland'}</b> leven tuinslakken met lichte en met donkere huisjes. Welke slakken hebben de grootste kans om te overleven?`,
+     `De slakken met een ${d?'donker':'licht'} huisje, omdat ze minder opvallen`,
+     [`De slakken met een ${d?'licht':'donker'} huisje, omdat ze meer opvallen`,'Alle slakken hebben precies even veel kans','De grootste slakken, omdat ze sneller kruipen'],
+     'Slakken die minder opvallen, worden minder snel opgegeten. Zij planten zich voort: dat is natuurlijke selectie.'); },
+ ()=>mc('Waarom is het ecologisch evenwicht <b>stabieler</b> in een biotoop met een grote biodiversiteit?','Ontbrekende schakels in een voedselketen kunnen makkelijker vervangen worden.',
+   ['Er zijn dan geen vleeseters.','Organismen hebben dan geen voedsel nodig.','Er sterven dan nooit organismen.'],
+   'Hoe meer soorten, hoe groter de kans dat een ander organisme de plaats van een verdwenen schakel kan innemen.'),
+ ()=>{ const b=pick([['Kleding en voedsel komen uit de natuur.','Economie'],['Tuincentra verkopen veel verschillende planten.','Economie'],['Mensen wandelen graag in mooie natuurgebieden.','Toerisme en vrijetijdsbesteding'],['Veel geneesmiddelen zijn gemaakt met stoffen uit planten.','Wetenschap en technologie'],['Kunstenaars maken beelden en schilderijen van dieren en planten.','Kunst en cultuur']]);
+   const cats=['Economie','Toerisme en vrijetijdsbesteding','Wetenschap en technologie','Kunst en cultuur'];
+   return fixed(`Een grote biodiversiteit is belangrijk voor mensen. “${b[0]}” Bij welk belang hoort dit voorbeeld?`, cats, cats.indexOf(b[1]),
+     'Biodiversiteit verhoogt de levenskwaliteit van mensen: voor de economie, toerisme en vrije tijd, wetenschap en technologie, en kunst en cultuur.'); },
+ ()=>{ const a=pick([['Er wordt een ecoduct over een snelweg gebouwd.',1],['Bossen worden gekapt om plaats te maken voor landbouwgrond.',0],['Er wordt een nieuwe weg dwars door een bos aangelegd.',0],['Je sorteert je afval en gooit plastic flesjes bij het pmd.',1],['Neushoorns worden bejaagd voor hun hoorn.',0],['Je eet vaker groenten van het seizoen uit de buurt.',1],['Een natuurorganisatie koopt landbouwgrond om er natuur van te maken.',1],['Iemand zet een uitheemse schildpad uit in een vijver.',0],['Je plant zoveel mogelijk verschillende soorten planten in je tuin.',1],['Er worden steeds meer huizen gebouwd op weilanden.',0]]);
+   return fixed(`Welke invloed heeft dit op de biodiversiteit?<br><b>${a[0]}</b>`, ['Positieve invloed','Negatieve invloed'], a[1]?0:1,
+     a[1]?'Dit beschermt of vergroot de biodiversiteit.':'Dit bedreigt de biodiversiteit, bv. door biotopen te veranderen of te versnipperen, door exoten of door jacht.'); },
+ ()=>{ const v=Math.random()<.5;
+   if(v) return mc('Wat zijn <b>exoten</b>?','Organismen die op een plaats leven waar ze van nature niet voorkomen',['Organismen die al heel lang in België leven','Dieren die alleen ’s nachts actief zijn','Planten die zelf hun voedsel maken'],
+     'Exoten komen van nature niet voor op de plaats waar ze nu leven, bv. de halsbandparkiet of de Aziatische hoornaar in België.');
+   return mc('Welk organisme is in België een <b>exoot</b>?', pick(['de halsbandparkiet','de geelbuikschildpad','de Aziatische hoornaar','de Japanse duizendknoop']), ['de merel','de vos','de inlandse eik','het roodborstje','de egel'],
+     'Exoten komen van nature niet voor op de plaats waar ze nu leven. Ze kunnen inheemse organismen verdringen.'); },
+ ()=>mc('Wat bedoelen we met het <b>versnipperen</b> van biotopen?','Een biotoop wordt in kleinere stukken verdeeld, bv. door er een weg door te leggen',
+   ['Een biotoop wordt groter gemaakt','Afval wordt in kleine stukjes gesneden','Dieren worden naar een ander biotoop gebracht'],
+   'Wegen, akkers en woonwijken verdelen een biotoop in kleinere stukken. Ecoducten verbinden die stukken weer.'),
+],
+F:[
+ ()=>{ const z=Math.random()<.5;
+   return mc(`Wat is een <b>${z?'zuivere stof':'mengsel'}</b>?`, z?'Een stof die opgebouwd is uit één soort deeltjes':'Een stof die opgebouwd is uit verschillende soorten deeltjes',
+     [z?'Een stof die opgebouwd is uit verschillende soorten deeltjes':'Een stof die opgebouwd is uit één soort deeltjes','Een stof zonder deeltjes','Een stof die altijd vloeibaar is'],
+     'Zuivere stof: één soort deeltjes. Mengsel: verschillende soorten deeltjes.'); },
+ ()=>{ const z=Math.random()<.5;
+   return mc(`Welke stof is een <b>${z?'zuivere stof':'mengsel'}</b>?`, cap(pick(z?ZUIVER:MENGSEL)), (z?MENGSEL:ZUIVER).map(cap),
+     'Zuivere stoffen zijn bv. gedestilleerd water, suiker, goud, aluminium. Mengsels zijn bv. leidingwater, melk, lucht, zout water, brons.'); },
+ ()=>{ const k=pick([1,1,2,3]), st=pick(['vast','vloeibaar','gas']);
+   return fixed('Bekijk het deeltjesmodel. Is dit een zuivere stof of een mengsel?', ['Zuivere stof','Mengsel'], k===1?0:1,
+     k===1?'Je ziet maar één soort deeltjes (één soort figuurtje): een zuivere stof.':'Je ziet verschillende soorten deeltjes (verschillende figuurtjes): een mengsel.', modelFig(st,k)); },
+ ()=>mc('Je laat enkele druppels van vier soorten water verdampen op aluminiumfolie (indampen). Welk water laat <b>geen</b> vlekje achter?','Gedestilleerd water',['Leidingwater','Zout water','Suikerwater'],
+   'Gedestilleerd water is zuiver water: alleen waterdeeltjes, die allemaal verdampen. De andere watersoorten zijn mengsels: de opgeloste stoffen blijven achter.'),
+ ()=>mc('Waarom laat leidingwater na het indampen een vlekje achter?','Er zijn andere stoffen in opgelost: leidingwater is een mengsel.',
+   ['Het water is te koud.','Leidingwater bestaat uit één soort deeltjes.','Het aluminium smelt.'],
+   'Het water verdampt, maar de opgeloste stoffen blijven achter. Daarom is leidingwater geen zuivere stof.'),
+ ()=>mc('Wat is een <b>deeltjesmodel</b>?','Een schematische voorstelling met figuurtjes die toont hoe een stof is opgebouwd',
+   ['Een foto van een stof door een microscoop','Een tekening van een dier en zijn voedsel','Een toestel om deeltjes te tellen'],
+   'Een deeltjesmodel is opgebouwd uit figuurtjes die schematisch de samenstelling van een stof weergeven.'),
+ ()=>{ const s=pick([['Mineraalwater is een zuivere stof.',false,'Onwaar. In mineraalwater zijn stoffen opgelost: het is een mengsel. Daarom smaken mineraalwaters ook verschillend.'],['Brons is een mengsel van tin en koper.',true,'Waar. Brons bevat twee soorten deeltjes (tin en koper): het is een mengsel.'],['Lucht is een zuivere stof.',false,'Onwaar. Lucht bestaat uit verschillende soorten gasdeeltjes: het is een mengsel.']]);
+   return tf(s[0],s[1],s[2]); },
+],
+G:[
+ ()=>{ const st=pick(['vast','vloeibaar','gas']);
+   return fixed('Bekijk het deeltjesmodel. Welke aggregatietoestand stelt het voor?', ['Vast','Vloeibaar','Gasvormig'], ['vast','vloeibaar','gas'].indexOf(st),
+     'Vaste stof: deeltjes dicht tegen elkaar op een lijn. Vloeistof: deeltjes dicht bij elkaar in een open bak. Gas: deeltjes ver uit elkaar in een gesloten bak.', modelFig(st,1)); },
+ ()=>{ const g=Math.random()<.5;
+   return fixed(`In welke aggregatietoestand is de afstand tussen de deeltjes het <b>${g?'grootst':'kleinst'}</b>?`, ['Vast','Vloeibaar','Gasvormig'], g?2:0,
+     'De afstand tussen gasdeeltjes > de afstand tussen vloeistofdeeltjes > de afstand tussen deeltjes van een vaste stof.'); },
+ ()=>{ const w=pick([['de afstand tussen de deeltjes',1],['het aantal deeltjes',2],['de grootte van de deeltjes',2]]);
+   return fixed(`Je sluit een spuit vol lucht af met je vinger en duwt de zuiger in. Wat gebeurt er met <b>${w[0]}</b>?`, ['Wordt groter','Wordt kleiner','Blijft gelijk'], w[1],
+     'Als je een gas samendrukt, wordt de afstand tussen de deeltjes kleiner. Het aantal deeltjes en de grootte van de deeltjes veranderen niet.'); },
+ ()=>mc('Een afgesloten spuit vol <b>water</b> kan je bijna niet indrukken. Waarom niet?','De waterdeeltjes zitten al dicht tegen elkaar.',
+   ['De waterdeeltjes zitten heel ver uit elkaar.','Er zitten geen deeltjes in water.','De waterdeeltjes worden groter als je duwt.'],
+   'Bij een vloeistof zitten de deeltjes dicht tegen elkaar. Bij een gas zitten ze ver uit elkaar, daarom kan je een gas wel samendrukken.'),
+ ()=>{ const s=pick([['een vaste stof','Ze trillen ter plaatse.'],['een vloeistof','Ze glijden en rollen langs elkaar, trager dan gasdeeltjes.'],['een gas','Ze bewegen snel en verspreiden zich over de hele ruimte.']]);
+   return mc(`Hoe bewegen de deeltjes van <b>${s[0]}</b>?`, s[1], ['Ze trillen ter plaatse.','Ze glijden en rollen langs elkaar, trager dan gasdeeltjes.','Ze bewegen snel en verspreiden zich over de hele ruimte.','Ze bewegen helemaal niet.'],
+     'Vaste stof: trillen ter plaatse. Vloeistof: glijden en rollen. Gas: bewegen snel en verspreiden zich. Alle deeltjes bewegen voortdurend.'); },
+ ()=>mc('Hoe toon je in een deeltjesmodel hoe <b>beweeglijk</b> de deeltjes zijn?','Met boogjes: hoe meer boogjes, hoe beweeglijker de deeltjes',
+   ['Met kleuren: hoe donkerder, hoe sneller','Met grotere figuurtjes voor snellere deeltjes','Dat kan je niet tonen in een deeltjesmodel'],
+   'Net zoals bij een stripfiguur toon je beweging met boogjes.'),
+ ()=>mc('Iemand spuit deodorant. Na enkele seconden ruik je het in de hele kamer. Hoe komt dat?','De gasdeeltjes bewegen snel en verspreiden zich over de hele ruimte.',
+   ['De deeltjes worden groter in de lucht.','Er ontstaan steeds nieuwe deeltjes.','De lucht staat stil, dus de geur blijft bij de spuitbus.'],
+   'Gasdeeltjes bewegen snel en botsen tegen elkaar. Zo verspreiden ze zich over de hele ruimte.'),
+ ()=>{ const v=pick([['ijs','Vast'],['waterdamp','Gasvormig'],['een regendruppel','Vloeibaar']]);
+   return fixed(`In welke aggregatietoestand is <b>${v[0]}</b>?`, ['Vast','Vloeibaar','Gasvormig'], ['Vast','Vloeibaar','Gasvormig'].indexOf(v[1]),
+     'Water kan voorkomen als ijs (vast), vloeibaar water en waterdamp (gasvormig).'); },
+ ()=>tf('Als je een gas samendrukt, worden de deeltjes kleiner.', false, 'Onwaar. De deeltjes blijven even groot en even talrijk. Alleen de afstand tussen de deeltjes wordt kleiner.'),
+],
+H:[
+ ()=>mc('Wat gebeurt er met de deeltjes als je een stof <b>verwarmt</b>?','Ze bewegen sneller en de afstand tussen de deeltjes wordt groter.',
+   ['De deeltjes worden zelf groter.','Er komen deeltjes bij.','Ze bewegen trager en komen dichter bij elkaar.'],
+   'Verwarmen: deeltjes bewegen sneller, botsen harder, de afstand wordt groter en het volume vergroot. De soort stof blijft dezelfde.'),
+ ()=>{ const u=Math.random()<.5;
+   return mc(`Wat betekent <b>${u?'uitzetten':'krimpen'}</b>?`, u?'Het volume van een stof wordt groter als ze opwarmt.':'Het volume van een stof wordt kleiner als ze afkoelt.',
+     [u?'Het volume van een stof wordt kleiner als ze afkoelt.':'Het volume van een stof wordt groter als ze opwarmt.','De stof verandert in een andere stof.','Het aantal deeltjes wordt groter.'],
+     'Uitzetten: bij opwarming wordt het volume groter. Krimpen: bij afkoeling wordt het volume kleiner. De soort stof blijft dezelfde.'); },
+ ()=>{ const s=pick([
+   ['Een metalen bol past net door een ring. Je verwarmt de bol. Wat gebeurt er?','De bol past niet meer door de ring, want hij is uitgezet.',['De bol valt nu makkelijker door de ring.','De bol wordt lichter en zweeft.','Er verandert niets.']],
+   ['Je zet een vloeistofthermometer in warm water. Wat gebeurt er?','Het vloeistofniveau stijgt, want de vloeistof zet uit.',['Het vloeistofniveau daalt, want de vloeistof krimpt.','Het vloeistofniveau blijft gelijk.','De vloeistof verandert van kleur.']],
+   ['Je trekt een ballon over de hals van een leeg flesje en zet het flesje in warm water. Wat gebeurt er?','De ballon wordt een beetje opgeblazen, want de lucht in het flesje zet uit.',['De ballon wordt in het flesje gezogen.','Er verandert niets.','De ballon smelt.']],
+   ['Je krijgt het metalen deksel van een glazen pot niet open. Waarom helpt het om het deksel onder warm water te houden?','Het deksel zet uit en komt losser te zitten.',['Het deksel krimpt en komt losser te zitten.','Het warme water smeert het deksel in.','Het glas smelt een beetje.']],
+   ['Waarom laat je je fiets in de zomer beter niet in de volle zon staan?','De lucht in de banden zet uit, waardoor een band kan barsten.',['De lucht in de banden krimpt, waardoor ze plat worden.','De banden worden zwaarder.','De lucht verandert in een andere stof.']],
+   ['Waarom is er ruimte tussen de betonplaten van een fietspad?','Zo kunnen de platen in de zomer uitzetten zonder te breken of omhoog te komen.',['Zo kan het regenwater sneller weg.','Zo kunnen de platen in de zomer krimpen.','Om te tonen waar je moet stoppen.']]]);
+   return mc(s[0],s[1],s[2],'Een stof die opwarmt, zet uit (het volume wordt groter). Een stof die afkoelt, krimpt.'); },
+ ()=>{ const st=pick(['een vaste stof','een vloeistof','een gas']), w=Math.random()<.5;
+   return fixed(`Wat gebeurt er met het volume van <b>${st}</b> als ${st==='een gas'?'het':'ze'} <b>${w?'opwarmt':'afkoelt'}</b>?`, ['Het volume wordt groter','Het volume wordt kleiner','Het volume blijft gelijk'], w?0:1,
+     w?'Opwarmen: de stof zet uit, het volume wordt groter.':'Afkoelen: de stof krimpt, het volume wordt kleiner.'); },
+ ()=>tf('Als een stof opwarmt en uitzet, verandert ze in een andere stof.', false, 'Onwaar. Bij uitzetten en krimpen blijft de soort stof dezelfde. Alleen de afstand tussen de deeltjes verandert.'),
+ ()=>mc('In warm water verspreidt de kleurstof van een snoepje zich sneller dan in koud water. Waarom?','De waterdeeltjes bewegen sneller in warm water.',
+   ['Er zitten meer waterdeeltjes in warm water.','De kleurstofdeeltjes zijn groter in warm water.','Koud water bevat geen deeltjes.'],
+   'Hoe warmer, hoe sneller de deeltjes bewegen en botsen, en hoe sneller de kleurstof zich verspreidt.'),
+],
+I:[
+ ()=>{ const n=pick(Object.keys(TOESTAND)), t=TOESTAND[n];
+   return mc(`Hoe heet de overgang van de <b>${t[0]}</b> naar de <b>${t[1]}</b> toestand?`, n, Object.keys(TOESTAND),
+     'Smelten: vast → vloeibaar. Stollen: vloeibaar → vast. Verdampen: vloeibaar → gas. Condenseren: gas → vloeibaar. Sublimeren: vast → gas. Desublimeren: gas → vast.'); },
+ ()=>{ const n=pick(Object.keys(TOESTAND)), t=TOESTAND[n], all=Object.values(TOESTAND).map(x=>`Van de ${x[0]} naar de ${x[1]} toestand`);
+   return mc(`Wat gebeurt er bij <b>${n}</b>?`, `Van de ${t[0]} naar de ${t[1]} toestand`, all,
+     'Smelten: vast → vloeibaar. Stollen: vloeibaar → vast. Verdampen: vloeibaar → gas. Condenseren: gas → vloeibaar. Sublimeren: vast → gas. Desublimeren: gas → vast.'); },
+ ()=>{ const v=pick(FASE_VB);
+   return mc(`Welke faseovergang gebeurt hier?<br><b>${v[0]}</b>`, v[1], Object.keys(TOESTAND), `${v[0]} Dat is ${v[1]}: van de ${TOESTAND[v[1]][0]} naar de ${TOESTAND[v[1]][1]} toestand.`); },
+ ()=>{ const v=pick(FASE_VB);
+   return mc(`Welke faseovergang gebeurt hier?<br><b>${v[0]}</b>`, v[1], Object.keys(TOESTAND), `${v[0]} Dat is ${v[1]}: van de ${TOESTAND[v[1]][0]} naar de ${TOESTAND[v[1]][1]} toestand.`); },
+ ()=>{ const n=pick(Object.keys(TOESTAND)), t=TOESTAND[n], w=pick(['de afstand tussen de deeltjes','de beweeglijkheid van de deeltjes','het aantal deeltjes','de grootte van de deeltjes']);
+   const same=/aantal|grootte/.test(w), up=LEVEL[t[1]]>LEVEL[t[0]];
+   return fixed(`Wat gebeurt er met <b>${w}</b> tijdens het <b>${n}</b>?`, ['Neemt toe','Neemt af','Blijft gelijk'], same?2:(up?0:1),
+     same?'Bij een faseovergang veranderen het aantal en de grootte van de deeltjes niet.':`Bij ${n} gaat de stof van de ${t[0]} naar de ${t[1]} toestand. ${up?'De deeltjes komen verder uit elkaar en bewegen sneller.':'De deeltjes komen dichter bij elkaar en bewegen trager.'}`); },
+ ()=>{ const n=pick(Object.keys(TOESTAND)), t=TOESTAND[n];
+   return mc('Bekijk de twee deeltjesmodellen. Welke faseovergang wordt hier voorgesteld?', n, Object.keys(TOESTAND),
+     `Links: ${t[0]} toestand, rechts: ${t[1]} toestand. Dat is ${n}.`, overgangFig(STATE[t[0]],STATE[t[1]])); },
+ ()=>{ const s=pick([['een vaste stof','blijft verwarmen','Ze smelt (wordt vloeibaar).'],['een vloeistof','blijft verwarmen','Ze verdampt (wordt een gas).'],['een vloeistof','blijft afkoelen','Ze stolt (wordt vast).'],['een gas','blijft afkoelen','Het condenseert (wordt vloeibaar).']]);
+   return mc(`Wat gebeurt er als je <b>${s[0]}</b> ${s[1]}?`, s[2], ['Ze smelt (wordt vloeibaar).','Ze verdampt (wordt een gas).','Ze stolt (wordt vast).','Het condenseert (wordt vloeibaar).','Er gebeurt niets.'],
+     'Verwarmen: vast → vloeibaar (smelten) → gas (verdampen). Afkoelen: gas → vloeibaar (condenseren) → vast (stollen).'); },
+ ()=>tf('Tijdens een faseovergang blijft de soort stof dezelfde.', true, 'Waar. IJs, water en waterdamp zijn allemaal dezelfde stof: water. Alleen de afstand en de beweeglijkheid van de deeltjes veranderen.'),
+],
+};
+
+/* ===== Examen opbouwen ===== */
+function buildExam(){
+  const qs=[];
+  for(const t of Object.keys(QUOTA)){
+    shuffle(BANK[t].map((_,i)=>i)).slice(0,QUOTA[t]).forEach(i=>{
+      let q, tries=0;   // geen twee keer dezelfde vraag in één examen
+      do { q=BANK[t][i](); tries++; } while(tries<15 && qs.some(o=>plain(o.text)===plain(q.text)));
+      q.topic=t; q.gid=t+i; qs.push(q); });
+  }
+  return qs;
+}
+const isAnswered = a => a!=null;
+const isCorrect = (q,a) => a===q.correct;
+const fmtAnswer = (q,a) => a==null?'—':a===NVT?'Niet van toepassing':esc(plain(q.choices[a]));
+const fmtCorrect = q => esc(plain(q.choices[q.correct]));
+
+/* ===== Opslag ===== */
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem(KEY+k); return v?JSON.parse(v):d; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem(KEY+k,JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(KEY+k); }catch(e){} }
+};
+let S = store.get('state', null);
+const save = () => store.set('state', S);
+
+/* ===== Uitslag doorsturen (ntfy) ===== */
+async function flushResults(){
+  const q=store.get('outbox',[]); if(!q.length) return;
+  const rest=[];
+  for(const msg of q){
+    try{ const r=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify(msg)}); if(!r.ok) rest.push(msg); }
+    catch(e){ rest.push(msg); }
+  }
+  store.set('outbox',rest);
+  const el=document.getElementById('sendstate');
+  if(el) el.textContent = rest.length ? 'Uitslag nog niet doorgestuurd (geen verbinding?). Dat wordt later opnieuw geprobeerd.' : 'Uitslag doorgestuurd.';
+}
+const kort = s => { s=plain(s); return s.length>90 ? s.slice(0,88)+'…' : s; };
+function queueResult(){
+  const r=S.result;
+  const per=Object.keys(TOPICS).filter(t=>r.per[t][1]+r.per[t][2]>0).map(t=>`${TOPICS[t]}: ${r.per[t][0]}/${r.per[t][1]}${r.per[t][2]?` (+${r.per[t][2]} n.v.t.)`:''}`).join('\n');
+  const fout=[], nvt=[];
+  S.questions.forEach((q,i)=>{ const a=S.answers[i];
+    if(a===NVT) nvt.push(`V${i+1}: ${kort(q.text)}`);
+    else if(!isCorrect(q,a)) fout.push(`V${i+1}: ${kort(q.text)}\n   gaf: ${a==null?'niets':plain(q.choices[a])} — juist: ${plain(q.choices[q.correct])}`); });
+  const msg={topic:NTFY_TOPIC,
+    title:`Natuurwetenschappen: ${r.score}/${r.counted} (${r.pct}%)${r.nvt?` · ${r.nvt} n.v.t.`:''}`,
+    message:(`${new Date(r.end).toLocaleString('nl-BE')} · duur ${r.min} min\n\n${per}`+
+      (nvt.length?`\n\nNiet van toepassing (telt niet mee):\n${nvt.join('\n')}`:'')+
+      (fout.length?`\n\nFout:\n${fout.join('\n')}`:'\n\nAlles juist!')).slice(0,3900),
+    tags:[r.pct>=50?'white_check_mark':'x'], priority:3};
+  const q=store.get('outbox',[]); q.push(msg); store.set('outbox',q);
+}
+
+/* ===== Schermen ===== */
+const app=document.getElementById('app');
+function render(){
+  if(!S || !S.questions) return renderStart();
+  if(S.finished) return S.reviewing ? renderReview() : renderResult();
+  renderQuestion();
+}
+function renderStart(){
+  const hist=store.get('hist',[]), n=Object.values(QUOTA).reduce((a,b)=>a+b,0);
+  app.innerHTML=`<div class="card">
+    <h2>Proefexamen</h2>
+    <p class="muted">Leerstof: thema 1 (biotoopstudie) en thema 2 tot en met p. 80 (stoffen, deeltjesmodel, aggregatietoestanden en faseovergangen).</p>
+    <ul class="topics">${Object.keys(QUOTA).map(t=>`<li>${TOPICS[t]}: ${QUOTA[t]} vragen</li>`).join('')}</ul>
+    <p class="small muted">${n} vragen, geen tijdslimiet. Elk proefexamen heeft andere vragen. Je mag terugbladeren tot je indient.<br>
+    Krijg je een vraag over iets dat je <b>niet moest kennen</b>? Kies dan “Niet van toepassing”. Die vraag telt dan niet mee voor je score.</p>
+    <div class="row"><span></span><button class="pri" id="go">Start proefexamen</button></div>
+    ${hist.length?`<div class="hist"><b>Vorige pogingen</b><table class="tbl">${hist.slice(-8).reverse().map(h=>`<tr><td>${new Date(h.d).toLocaleDateString('nl-BE')} ${new Date(h.d).toLocaleTimeString('nl-BE',{hour:'2-digit',minute:'2-digit'})}</td><td>${h.s}/${h.n} (${h.p}%)${h.v?` · ${h.v} n.v.t.`:''}</td></tr>`).join('')}</table></div>`:''}
+  </div>`;
+  document.getElementById('go').onclick=()=>{ S={questions:buildExam(), answers:[], cur:0, start:Date.now(), finished:false}; save(); render(); };
+}
+function renderQuestion(){
+  const n=S.questions.length, i=S.cur, q=S.questions[i], a=S.answers[i];
+  const answered=S.answers.filter(isAnswered).length;
+  app.innerHTML=`<div class="bar"><i style="width:${answered/n*100}%"></i></div>
+   <div class="card">
+    <span class="tag">${TOPICS[q.topic]}</span>
+    <div class="muted small">Vraag ${i+1} van ${n}</div>
+    <div class="qtext">${q.text}</div>${q.svg||''}
+    <div class="choices">${q.choices.map((c,k)=>`<button class="choice ${a===k?'sel':''}" data-k="${k}"><span class="k">${'ABCDE'[k]}</span><span>${c}</span></button>`).join('')}</div>
+    <button class="nvtbtn ${a===NVT?'sel':''}" id="nvt">${a===NVT?'✓ ':''}Niet van toepassing: dit moest ik niet kennen (telt niet mee)</button>
+    <div class="row"><button id="prev" ${i===0?'disabled':''}>← Vorige</button>
+      ${i<n-1?`<button class="pri" id="next">Volgende →</button>`:`<button class="pri" id="done">Indienen</button>`}</div>
+    <div class="dots">${S.questions.map((_,k)=>`<button data-go="${k}" class="${S.answers[k]===NVT?'nv':isAnswered(S.answers[k])?'dans':''} ${k===i?'cur':''}">${k+1}</button>`).join('')}</div>
+   </div>`;
+  app.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{ S.answers[i]=+b.dataset.k; save(); renderQuestion(); });
+  document.getElementById('nvt').onclick=()=>{ S.answers[i]= S.answers[i]===NVT ? null : NVT; save(); renderQuestion(); };
+  const go=k=>{ S.cur=k; save(); renderQuestion(); window.scrollTo(0,0); };
+  document.getElementById('prev').onclick=()=>go(i-1);
+  const nx=document.getElementById('next'); if(nx) nx.onclick=()=>go(i+1);
+  const dn=document.getElementById('done'); if(dn) dn.onclick=finish;
+  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+}
+function finish(){
+  const n=S.questions.length, open=n-S.answers.filter(isAnswered).length;
+  if(open>0 && !confirm(`Je hebt nog ${open} vraag${open>1?'en':''} niet beantwoord. Toch indienen?`)) return;
+  const per={}; Object.keys(TOPICS).forEach(t=>per[t]=[0,0,0]);   // [juist, meegeteld, n.v.t.]
+  let score=0, nvt=0;
+  S.questions.forEach((q,i)=>{ const a=S.answers[i];
+    if(a===NVT){ nvt++; per[q.topic][2]++; return; }
+    per[q.topic][1]++; if(isCorrect(q,a)){ score++; per[q.topic][0]++; } });
+  const counted=n-nvt, end=Date.now();
+  S.result={score, counted, nvt, pct:counted?Math.round(score/counted*100):0, per, end, min:Math.max(1,Math.round((end-S.start)/60000))};
+  S.finished=true; S.reviewing=false; save();
+  const h=store.get('hist',[]); h.push({d:end,s:score,n:counted,p:S.result.pct,v:nvt}); store.set('hist',h);
+  queueResult(); render(); window.scrollTo(0,0); flushResults();
+}
+function renderResult(){
+  const r=S.result, p=r.pct;
+  const col=p>=50?'var(--ok)':'var(--bad)', bg=p>=50?'var(--okbg)':'var(--badbg)';
+  const msg=!r.counted?'Je hebt alle vragen op “niet van toepassing” gezet.':p>=85?'Uitstekend!':p>=70?'Goed bezig!':p>=50?'Geslaagd, maar er is nog werk.':'Nog even oefenen. Bekijk zeker je fouten.';
+  app.innerHTML=`<div class="card">
+    <div class="score"><div class="ring" style="background:${bg};color:${col}">${r.score}/${r.counted}</div>
+      <div><h2>${p}%</h2><p>${msg}</p><p class="small muted">Duur: ${r.min} min${r.nvt?` · ${r.nvt} vraag${r.nvt>1?'en':''} niet van toepassing (telt niet mee)`:''}</p></div></div>
+    <table class="tbl">${Object.keys(TOPICS).filter(t=>r.per[t][1]+r.per[t][2]>0).map(t=>`<tr><td>${TOPICS[t]}</td><td>${r.per[t][0]} / ${r.per[t][1]}${r.per[t][2]?` <span class="muted small">(+${r.per[t][2]} n.v.t.)</span>`:''}</td></tr>`).join('')}</table>
+    <div class="row"><button id="new">Nieuw proefexamen</button><button class="pri" id="rev">Bekijk mijn antwoorden</button></div>
+    <p class="small muted" id="sendstate"></p>
+  </div>`;
+  document.getElementById('rev').onclick=()=>{ S.reviewing=true; save(); render(); window.scrollTo(0,0); };
+  document.getElementById('new').onclick=()=>{ S=null; store.del('state'); render(); window.scrollTo(0,0); };
+}
+function renderReview(){
+  const r=S.result;
+  app.innerHTML=`<div class="card"><div class="row" style="margin-top:0"><b>Jouw antwoorden · ${r.score}/${r.counted}</b><button id="back">← Uitslag</button></div></div>`+
+   S.questions.map((q,i)=>{ const a=S.answers[i], nv=a===NVT, ok=!nv&&isCorrect(q,a);
+     const cls=nv?'nv':ok?'ok':'bad', verd=nv?'Niet van toepassing (telt niet mee)':ok?'✓ Juist':'✗ Fout';
+     return `<div class="card rev ${cls}"><span class="tag">${TOPICS[q.topic]}</span>
+       <div class="verd">Vraag ${i+1} · ${verd}</div>
+       <div class="qtext">${q.text}</div>${q.svg||''}
+       <div class="ans mine"><b>Jouw antwoord:</b> ${fmtAnswer(q,a)}</div>
+       ${ok?'':`<div class="ans right"><b>Juist antwoord:</b> ${fmtCorrect(q)}</div>`}
+       <div class="uitleg">${q.uitleg}</div></div>`; }).join('')+
+   `<div class="row"><button id="back2">← Uitslag</button><button class="pri" id="new">Nieuw proefexamen</button></div>`;
+  const back=()=>{ S.reviewing=false; save(); render(); window.scrollTo(0,0); };
+  document.getElementById('back').onclick=back; document.getElementById('back2').onclick=back;
+  document.getElementById('new').onclick=()=>{ S=null; store.del('state'); render(); window.scrollTo(0,0); };
+}
+render();
+flushResults();
+</script>
+</body>
+</html>
